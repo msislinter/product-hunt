@@ -1,0 +1,29 @@
+{
+  "name": "@product-hunt/source-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "scan:test": "tsx src/scanTest.ts"
+  },
+  "dependencies": {
+    "@product-hunt/source-amazon-de": "workspace:*",
+    "@product-hunt/source-ananas": "workspace:*",
+    "@product-hunt/source-eponuda": "workspace:*",
+    "@product-hunt/source-gigatron": "workspace:*",
+    "@product-hunt/source-idealo-de": "workspace:*",
+    "@product-hunt/source-kp": "workspace:*",
+    "@product-hunt/source-sdk": "workspace:*"
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "offers" ADD COLUMN "discovered_by_query" text;

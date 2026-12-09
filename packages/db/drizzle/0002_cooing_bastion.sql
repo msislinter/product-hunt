@@ -1,0 +1,1 @@
+ALTER TABLE "hunts" ADD COLUMN "enabled_sources_json" jsonb DEFAULT 'null'::jsonb;

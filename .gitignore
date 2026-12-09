@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+
+# Logs & OS
+*.log
+.DS_Store
+coverage/
+
+# Local runtime / browser profiles
+.browser-profiles/
+tmp/
+
+# Local tool state
+.hallmark/
