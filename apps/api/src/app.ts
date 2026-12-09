@@ -64,6 +64,7 @@ import {
   type Offer,
   type SourceQueries,
 } from '@product-hunt/db';
+import { KLEINANZEIGEN_DEFAULT_3D_PRINTERS_CATEGORY_URL } from '@product-hunt/source-kleinanzeigen';
 import { KP_DEFAULT_3D_PRINTERS_CATEGORY_URL } from '@product-hunt/source-kp';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
@@ -191,6 +192,10 @@ function defaultQueriesForModel(
       keywords: enrichShortModelTags(trimmed, [deriveShortModelTag(trimmed) ?? trimmed], {
         maxTags: 3,
       }),
+      priceToEur: maxBudgetEur ?? null,
+    },
+    kleinanzeigen: {
+      keywords: retailKeywords,
       priceToEur: maxBudgetEur ?? null,
     },
   };
@@ -2000,7 +2005,11 @@ export function createApp(options: CreateAppOptions = {}) {
           }
           const categoryUrl =
             body.categoryUrl ||
-            (adapter.id === 'kp' ? KP_DEFAULT_3D_PRINTERS_CATEGORY_URL : undefined);
+            (adapter.id === 'kp'
+              ? KP_DEFAULT_3D_PRINTERS_CATEGORY_URL
+              : adapter.id === 'kleinanzeigen'
+                ? KLEINANZEIGEN_DEFAULT_3D_PRINTERS_CATEGORY_URL
+                : undefined);
           const cards = await adapter.sweepCategory({
             categoryUrl,
             categoryId: body.categoryId,

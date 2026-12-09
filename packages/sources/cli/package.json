@@ -23,6 +23,7 @@
     "@product-hunt/source-eponuda": "workspace:*",
     "@product-hunt/source-gigatron": "workspace:*",
     "@product-hunt/source-idealo-de": "workspace:*",
+    "@product-hunt/source-kleinanzeigen": "workspace:*",
     "@product-hunt/source-kp": "workspace:*",
     "@product-hunt/source-sdk": "workspace:*"
   }

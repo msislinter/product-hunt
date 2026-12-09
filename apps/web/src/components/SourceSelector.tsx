@@ -26,7 +26,7 @@ const FALLBACK_SOURCES: SourceOption[] = KNOWN_SOURCE_IDS.map((id) => {
     id,
     name: SOURCE_FULL_NAMES[id] ?? getSourceLabel(id),
     type:
-      id === 'kp'
+      id === 'kp' || id === 'kleinanzeigen'
         ? 'classifieds'
         : id === 'eponuda' || id === 'idealo_de'
           ? 'retail_aggregator'

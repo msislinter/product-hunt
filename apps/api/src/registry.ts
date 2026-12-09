@@ -6,6 +6,7 @@ import { createAnanasAdapter } from '@product-hunt/source-ananas';
 import { createEponudaAdapter } from '@product-hunt/source-eponuda';
 import { createGigatronAdapter } from '@product-hunt/source-gigatron';
 import { createIdealoDeAdapter } from '@product-hunt/source-idealo-de';
+import { createKleinanzeigenAdapter } from '@product-hunt/source-kleinanzeigen';
 import { createKpAdapter } from '@product-hunt/source-kp';
 
 const currentDir = dirname(fileURLToPath(import.meta.url));
@@ -43,6 +44,9 @@ export function createApiSourceRegistry(
   }
   if (!registry.has('amazon_de')) {
     registry.register(createAmazonDeAdapter());
+  }
+  if (!registry.has('kleinanzeigen')) {
+    registry.register(createKleinanzeigenAdapter());
   }
 
   return registry;

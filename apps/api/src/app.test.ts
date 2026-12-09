@@ -478,7 +478,10 @@ describe('@product-hunt/api endpoints', () => {
       'gigatron',
       'idealo_de',
       'amazon_de',
+      'kleinanzeigen',
     ]);
+    expect(defaultRegistry.get('kleinanzeigen')?.type).toBe('classifieds');
+    expect(defaultRegistry.get('kleinanzeigen')?.capabilities.supportsCategorySweep).toBe(true);
 
     const hcRes = await app.request('/api/sources/kp/health-check', {
       method: 'POST',

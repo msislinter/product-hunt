@@ -6,6 +6,7 @@ import { createAnanasAdapter } from '@product-hunt/source-ananas';
 import { createEponudaAdapter } from '@product-hunt/source-eponuda';
 import { createGigatronAdapter } from '@product-hunt/source-gigatron';
 import { createIdealoDeAdapter } from '@product-hunt/source-idealo-de';
+import { createKleinanzeigenAdapter } from '@product-hunt/source-kleinanzeigen';
 import { createKpAdapter } from '@product-hunt/source-kp';
 
 const currentDir = dirname(fileURLToPath(import.meta.url));
@@ -19,7 +20,8 @@ export interface LoadSourceRegistryOptions {
 
 /**
  * Builds the default SourceRegistry wired with KupujemProdajem (`kp`), ePonuda (`eponuda`),
- * Ananas (`ananas`), and Gigatron (`gigatron`), plus any additional explicitly provided adapters.
+ * Ananas (`ananas`), Gigatron (`gigatron`), the EU reference sources (`idealo_de`, `amazon_de`),
+ * and Kleinanzeigen (`kleinanzeigen`), plus any additional explicitly provided adapters.
  */
 export function createDefaultWorkerRegistry(
   options: LoadSourceRegistryOptions = {},
@@ -64,6 +66,12 @@ export function createDefaultWorkerRegistry(
     registry.register(createAmazonDeAdapter());
     logger.info(
       '[worker:adapters] Registered adapter "amazon_de" (@product-hunt/source-amazon-de)',
+    );
+  }
+  if (!registry.has('kleinanzeigen')) {
+    registry.register(createKleinanzeigenAdapter());
+    logger.info(
+      '[worker:adapters] Registered adapter "kleinanzeigen" (@product-hunt/source-kleinanzeigen)',
     );
   }
 

@@ -314,7 +314,7 @@ describe('pg-boss v12 queue, worker & schedule registration', () => {
     ]);
   });
 
-  it('registers default Serbian + EU reference source adapters cleanly', () => {
+  it('registers default Serbian + EU reference + EU marketplace source adapters cleanly', () => {
     const registry = createDefaultWorkerRegistry({
       logger: { info: vi.fn(), warn: vi.fn() },
     });
@@ -325,9 +325,15 @@ describe('pg-boss v12 queue, worker & schedule registration', () => {
       'gigatron',
       'idealo_de',
       'amazon_de',
+      'kleinanzeigen',
     ]);
     expect(registry.get('kp')?.type).toBe('classifieds');
     expect(registry.get('kp')?.capabilities.supportsCategorySweep).toBe(true);
+    expect(registry.get('kleinanzeigen')?.type).toBe('classifieds');
+    expect(registry.get('kleinanzeigen')?.name).toBe('Kleinanzeigen');
+    expect(registry.get('kleinanzeigen')?.capabilities.requiresBrowser).toBe(false);
+    expect(registry.get('kleinanzeigen')?.capabilities.supportsCategorySweep).toBe(true);
+    expect(registry.get('kleinanzeigen')?.capabilities.supportsPriceFilter).toBe(true);
     expect(registry.get('eponuda')?.type).toBe('retail_aggregator');
     expect(registry.get('ananas')?.type).toBe('retail_store');
     expect(registry.get('ananas')?.capabilities.requiresBrowser).toBe(false);

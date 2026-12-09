@@ -90,9 +90,12 @@ export const TARGET_ROLE_LABELS: Record<TargetRole, string> = {
 
 export const SERBIAN_SOURCE_IDS = ['kp', 'eponuda', 'ananas', 'gigatron'] as const;
 export const EU_REFERENCE_SOURCE_IDS = ['idealo_de', 'amazon_de'] as const;
+/** EU marketplaces scanned for deals (not price-reference benchmarks). */
+export const EU_MARKETPLACE_SOURCE_IDS = ['kleinanzeigen'] as const;
 export const KNOWN_SOURCE_IDS = [
   ...SERBIAN_SOURCE_IDS,
   ...EU_REFERENCE_SOURCE_IDS,
+  ...EU_MARKETPLACE_SOURCE_IDS,
 ] as const;
 
 export function isEuReferenceSource(sourceId: string): boolean {
@@ -106,6 +109,7 @@ export const SOURCE_LABELS: Record<string, string> = {
   gigatron: 'Gigatron',
   idealo_de: 'idealo.de',
   amazon_de: 'Amazon.de',
+  kleinanzeigen: 'Kleinanzeigen',
 };
 
 export const SOURCE_FULL_NAMES: Record<string, string> = {
@@ -115,6 +119,7 @@ export const SOURCE_FULL_NAMES: Record<string, string> = {
   gigatron: 'Gigatron',
   idealo_de: 'idealo.de (DE)',
   amazon_de: 'Amazon.de (DE)',
+  kleinanzeigen: 'Kleinanzeigen (DE)',
 };
 
 export const SOURCE_BADGE_CLASSES: Record<string, string> = {
@@ -124,6 +129,7 @@ export const SOURCE_BADGE_CLASSES: Record<string, string> = {
   gigatron: 'bg-[var(--color-discovery-bg)] text-[var(--color-discovery)] border-[var(--color-discovery-border)]',
   idealo_de: 'bg-[var(--color-accent-wash)] text-[var(--color-accent)] border-[var(--color-accent-border)]',
   amazon_de: 'bg-[var(--color-warn-bg)] text-[var(--color-warn)] border-[var(--color-warn-border)]',
+  kleinanzeigen: 'bg-[var(--color-graphite)] text-[var(--color-graphite-ink)] border-[var(--color-graphite)]',
 };
 
 export function getSourceLabel(sourceId: string): string {
