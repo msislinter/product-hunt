@@ -359,6 +359,7 @@ export function SourcesPage() {
                       { id: 'gigatron', name: 'Gigatron', region: 'RS' as const },
                       { id: 'idealo_de', name: 'idealo.de', region: 'DE' as const },
                       { id: 'amazon_de', name: 'Amazon.de', region: 'DE' as const },
+                      { id: 'kleinanzeigen', name: 'Kleinanzeigen', region: 'DE' as const },
                     ]
                 ).map((s) => (
                   <option key={s.id} value={s.id}>

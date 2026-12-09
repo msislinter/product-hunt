@@ -50,6 +50,9 @@ importers:
       '@product-hunt/source-idealo-de':
         specifier: workspace:*
         version: link:../../packages/sources/idealo-de
+      '@product-hunt/source-kleinanzeigen':
+        specifier: workspace:*
+        version: link:../../packages/sources/kleinanzeigen
       '@product-hunt/source-kp':
         specifier: workspace:*
         version: link:../../packages/sources/kp
@@ -141,6 +144,9 @@ importers:
       '@product-hunt/source-idealo-de':
         specifier: workspace:*
         version: link:../../packages/sources/idealo-de
+      '@product-hunt/source-kleinanzeigen':
+        specifier: workspace:*
+        version: link:../../packages/sources/kleinanzeigen
       '@product-hunt/source-kp':
         specifier: workspace:*
         version: link:../../packages/sources/kp
@@ -229,6 +235,9 @@ importers:
       '@product-hunt/source-idealo-de':
         specifier: workspace:*
         version: link:../idealo-de
+      '@product-hunt/source-kleinanzeigen':
+        specifier: workspace:*
+        version: link:../kleinanzeigen
       '@product-hunt/source-kp':
         specifier: workspace:*
         version: link:../kp
@@ -255,6 +264,15 @@ importers:
         version: 1.2.0
 
   packages/sources/idealo-de:
+    dependencies:
+      '@product-hunt/source-sdk':
+        specifier: workspace:*
+        version: link:../sdk
+      cheerio:
+        specifier: ^1.2.0
+        version: 1.2.0
+
+  packages/sources/kleinanzeigen:
     dependencies:
       '@product-hunt/source-sdk':
         specifier: workspace:*

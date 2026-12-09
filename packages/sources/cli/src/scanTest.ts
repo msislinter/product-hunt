@@ -1,13 +1,23 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { NormalizedCard, SourceAdapter } from '@product-hunt/source-sdk';
+import { KLEINANZEIGEN_DEFAULT_3D_PRINTERS_CATEGORY_URL } from '@product-hunt/source-kleinanzeigen';
 import { KP_DEFAULT_3D_PRINTERS_CATEGORY_URL } from '@product-hunt/source-kp';
 import {
   EU_REFERENCE_SOURCE_IDS,
   createDefaultSourceRegistry,
 } from './index.js';
 
-type CliSourceArg = 'kp' | 'eponuda' | 'ananas' | 'gigatron' | 'idealo_de' | 'amazon_de' | 'eu' | 'all';
+type CliSourceArg =
+  | 'kp'
+  | 'eponuda'
+  | 'ananas'
+  | 'gigatron'
+  | 'idealo_de'
+  | 'amazon_de'
+  | 'kleinanzeigen'
+  | 'eu'
+  | 'all';
 
 interface CliArgs {
   source: CliSourceArg;
@@ -22,7 +32,22 @@ interface CliArgs {
   json: boolean;
 }
 
-const VALID_SOURCES = new Set<string>(['kp', 'eponuda', 'ananas', 'gigatron', 'idealo_de', 'amazon_de', 'eu', 'all']);
+const VALID_SOURCES = new Set<string>([
+  'kp',
+  'eponuda',
+  'ananas',
+  'gigatron',
+  'idealo_de',
+  'amazon_de',
+  'kleinanzeigen',
+  'eu',
+  'all',
+]);
+
+const DEFAULT_SWEEP_CATEGORY_URLS: Record<string, string> = {
+  kp: KP_DEFAULT_3D_PRINTERS_CATEGORY_URL,
+  kleinanzeigen: KLEINANZEIGEN_DEFAULT_3D_PRINTERS_CATEGORY_URL,
+};
 
 function parseArgs(argv: string[]): CliArgs {
   const args: CliArgs = {
@@ -104,8 +129,9 @@ function parseArgs(argv: string[]): CliArgs {
 }
 
 function formatPrice(card: NormalizedCard): string {
-  if (card.isNegotiable) return 'Kontakt/Dogovor';
+  if (card.isNegotiable && card.priceEur == null) return 'Kontakt/Dogovor';
   const eur = card.priceEur != null ? `€${card.priceEur.toFixed(2)}` : '€?';
+  if (card.isNegotiable) return `${eur} (VB)`;
   if (card.currency === 'RSD' && card.priceRaw != null) {
     return `${eur} (${card.priceRaw.toLocaleString('de-DE')} din)`;
   }
@@ -171,7 +197,10 @@ async function runAdapterSmoke(adapter: SourceAdapter, args: CliArgs): Promise<R
   if (args.sweep && adapter.sweepCategory) {
     const tSweep = Date.now();
     const sweepCards = await adapter.sweepCategory({
-      categoryUrl: args.categoryUrl ?? KP_DEFAULT_3D_PRINTERS_CATEGORY_URL,
+      categoryUrl:
+        args.categoryUrl ??
+        DEFAULT_SWEEP_CATEGORY_URLS[adapter.id] ??
+        KP_DEFAULT_3D_PRINTERS_CATEGORY_URL,
       ...(args.priceFromEur != null ? { priceFromEur: args.priceFromEur } : {}),
       ...(args.priceToEur != null ? { priceToEur: args.priceToEur } : {}),
       maxPages: 1,

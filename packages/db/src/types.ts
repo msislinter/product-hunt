@@ -149,6 +149,7 @@ export interface SourceQueries {
   gigatron?: SourceQuerySpec;
   idealo_de?: SourceQuerySpec;
   amazon_de?: SourceQuerySpec;
+  kleinanzeigen?: SourceQuerySpec;
   [sourceId: string]: SourceQuerySpec | undefined;
 }
 

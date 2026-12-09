@@ -533,6 +533,14 @@ function toCompiledHuntPlan(
       keywords: euKeywords,
       priceToEur: t.maxBudgetEur ?? null,
     });
+    const kleinanzeigenSpec = sourceQuerySpecSchema.parse({
+      keywords: enrichShortModelTags(t.modelName, [t.modelName.trim()], {
+        extraSkus: sharedSkus,
+        maxTags: 8,
+      }),
+      negativeKeywords: wire.negativeKeywords,
+      priceToEur: t.maxBudgetEur ?? null,
+    });
 
     const threshold =
       t.alertThreshold >= 40 && t.alertThreshold <= 99
@@ -555,6 +563,7 @@ function toCompiledHuntPlan(
         gigatron: gigatronSpec,
         idealo_de: idealoSpec,
         amazon_de: amazonSpec,
+        kleinanzeigen: kleinanzeigenSpec,
       },
     };
   });
